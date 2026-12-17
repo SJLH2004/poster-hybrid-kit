@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>海报起手模板</title>
+<!--
+  poster-hybrid-kit 起手模板。改这份文件前先读 SKILL.md 第五节「HTML 约定」。
+
+  三条硬约定：
+  1. 每个要独立成 PSD 图形层的容器：data-layer="层名"（层名与 spec.json 的 graphic_layers 对应）
+  2. 每个要变成 PS 原生可编辑文字层的元素：data-text="标签"
+  3. 所有 data-text 必须放在同一个 data-layer 里（默认层名 text）
+
+  字号一律用 px 写死，不要用 em/rem/vw（换算会漂）。
+  画布尺寸写死 = spec.json 的 canvas.width / height。
+-->
+<style>
+:root{
+  --paper:#f1e6cd;      /* 宣纸底 */
+  --ink:#3a2418;        /* 墨褐 */
+  --ink2:#6b4a2e;       /* 次级墨 */
+  --line:#8c5a2b;       /* 线描 */
+  --cinnabar:#b23422;   /* 朱砂 */
+  --gold:#c9a36b;       /* 淡金 */
+  --serif:"Noto Serif SC","Source Han Serif CN",serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:3508px;height:4961px;overflow:hidden;background:var(--paper);
+  font-family:var(--serif);color:var(--ink)}
+[data-layer]{position:absolute;left:0;top:0;width:3508px;height:4961px}
+
+/* ---- 层：底 ---- */
+#L_bg{background:
+  radial-gradient(ellipse at 50% 30%,rgba(255,250,235,.55),transparent 60%),
+  radial-gradient(ellipse at 20% 85%,rgba(160,120,70,.16),transparent 55%),
+  var(--paper);}
+
+/* ---- 层：边框 ---- */
+#L_frame .outer{position:absolute;left:96px;top:96px;right:96px;bottom:96px;
+  border:5px solid var(--line);}
+#L_frame .inner{position:absolute;left:128px;top:128px;right:128px;bottom:128px;
+  border:1.5px solid var(--line);}
+
+/* ---- 层：主视觉 ---- */
+#L_art .halo{position:absolute;left:50%;top:1500px;width:2200px;height:2200px;
+  transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(201,163,107,.34) 0,rgba(201,163,107,.12) 45%,transparent 68%);}
+#L_art .ring{position:absolute;left:50%;top:1500px;width:2050px;height:2050px;
+  transform:translate(-50%,-50%);border-radius:50%;border:2px solid var(--line);opacity:.45;}
+
+/* ---- 层：印章 ---- */
+#L_seal .seal{position:absolute;right:220px;top:260px;width:230px;height:230px;
+  background:var(--cinnabar);border-radius:14px;}
+
+/* ---- 层：文字（全部 data-text 都在这里）---- */
+#L_text .t{position:absolute;white-space:nowrap;color:var(--ink);}
+#t_title{left:220px;top:300px;font-size:300px;font-weight:900;letter-spacing:30px;line-height:1}
+#t_sub{left:230px;top:700px;font-size:88px;font-weight:500;letter-spacing:6px}
+#t_vert{right:240px;top:620px;font-size:120px;font-weight:700;
+  writing-mode:vertical-rl;text-orientation:upright;letter-spacing:18px}
+#t_num{left:230px;top:2700px;font-size:520px;font-weight:900;line-height:1;color:var(--cinnabar)}
+#t_unit{left:230px;top:3300px;font-size:96px;font-weight:500;color:var(--ink2)}
+#t_foot{left:230px;bottom:220px;font-size:56px;font-weight:400;color:var(--ink2)}
+</style>
+</head>
+<body>
+
+<div data-layer="bg" id="L_bg"></div>
+
+<div data-layer="art" id="L_art">
+  <div class="halo"></div>
+  <div class="ring"></div>
+</div>
+
+<div data-layer="frame" id="L_frame">
+  <div class="outer"></div>
+  <div class="inner"></div>
+</div>
+
+<div data-layer="seal" id="L_seal">
+  <div class="seal"></div>
+</div>
+
+<div data-layer="text" id="L_text">
+  <div class="t" id="t_title" data-text="主标题">酱园春秋</div>
+  <div class="t" id="t_sub" data-text="副标题">一缸酱油的时间，究竟有多长？</div>
+  <div class="t" id="t_vert" data-text="竖排题字">日晒夜露</div>
+  <div class="t" id="t_num" data-text="大数字">4380</div>
+  <div class="t" id="t_unit" data-text="单位说明">小时 · 从下缸到灌装</div>
+  <div class="t" id="t_foot" data-text="页脚">信息可视化设计 · 酱园春秋</div>
+</div>
+
+</body>
+</html>

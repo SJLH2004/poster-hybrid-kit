@@ -1,0 +1,28 @@
+{
+  "project_dir": "./project",
+  "canvas": { "width": 3508, "height": 4961, "dpi": 300 },
+  "text_layer": "text",
+  "font_map": {
+    "NotoSerifSC|900": "NotoSerifSC-Black",
+    "NotoSerifSC|700": "NotoSerifSC-Bold",
+    "NotoSerifSC|600": "NotoSerifSC-SemiBold",
+    "NotoSerifSC|500": "NotoSerifSC-Medium",
+    "NotoSerifSC|400": "NotoSerifSC-Regular",
+    "NotoSerifSC|300": "NotoSerifSC-Light"
+  },
+  "posters": [
+    {
+      "id": "01",
+      "name": "示例海报_开篇总览_A3",
+      "html": "html/01.html",
+      "text_layer": "text",
+      "graphic_layers": ["bg", "frame", "art", "seal"],
+      "layer_names": {
+        "bg": "底_宣纸",
+        "frame": "框_回纹边",
+        "art": "主视觉_酱缸",
+        "seal": "印_朱砂章"
+      }
+    }
+  ]
+}
